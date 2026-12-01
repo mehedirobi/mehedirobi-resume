@@ -17,15 +17,18 @@ const profile = {
 
 // ---------- Career Objective ----------
 const objective =
-  "Aspiring Software Engineer with hands-on experience in building responsive and full-stack web applications using modern JavaScript technologies. Skilled in frontend development, backend API integration, database management, authentication, and developing user-focused solutions. Passionate about problem-solving, writing clean and maintainable code, and continuously learning software engineering practices. Seeking an entry-level opportunity to contribute to real-world projects and grow within a collaborative engineering team.";
+  "Aspiring Software Engineer with practical experience building responsive web applications and full-stack solutions using JavaScript technologies. Skilled in React.js, Node.js, Express.js, MongoDB, REST API integration, and authentication. Focused on problem-solving, clean code, and developing user-friendly applications. Seeking an entry-level software engineering opportunity to contribute to real-world projects and strengthen technical skills.";
 
 // ---------- Technical Skills ----------
 const skills = [
-  ["Programming Languages", "JavaScript (ES6+), HTML5, CSS3"],
-  ["Frontend Development", "React.js, Next.js (Basics), Tailwind CSS, Responsive Web Design"],
-  ["Backend Development", "Node.js, Express.js, RESTful APIs"],
+  ["Programming", "JavaScript (ES6+), HTML5, CSS3"],
+  ["Frontend", "React.js, Next.js (Basics), Tailwind CSS, Responsive Design"],
+  ["Backend", "Node.js, Express.js, RESTful APIs"],
   ["Database & Authentication", "MongoDB, Firebase Authentication"],
-  ["Core Technical Skills", "CRUD Operations, API Integration, Authentication & Authorization, Role-Based Access Control, Full-Stack Development"],
+  [
+    "Technical Concepts",
+    "CRUD, API Integration, Authentication, Authorization, Role-Based Access Control",
+  ],
   ["Tools & Platforms", "Git, GitHub, VS Code, Netlify, Vercel"],
 ];
 
@@ -35,35 +38,35 @@ const TECH = "React.js, Node.js, Express.js, MongoDB, Firebase";
 // ---------- Projects ----------
 const projects = [
   {
-    name: "GadgetGoods",
+    name: "GadgetGoods – E-commerce Platform",
     live: "https://gadget-goods.netlify.app/",
     client: "https://github.com/mehedirobi/gadget-goods",
     tech: "React.js, Tailwind CSS, Firebase, JavaScript",
     points: [
-      "Developed a responsive electronics e-commerce platform with product browsing, filtering, sorting, and detailed product pages.",
-      "Implemented shopping cart, wishlist, promotional features, and Firebase Authentication with Google sign-in.",
+      "Built a responsive electronics storefront with product discovery, category filtering, sorting, and product details.",
+      "Implemented cart, wishlist, promotional features, and Firebase Authentication with Google sign-in.",
     ],
   },
   {
-    name: "Khelaro",
+    name: "Khelaro – Turf Booking Platform",
     live: "https://khelaro-project.netlify.app/",
     client: "https://github.com/mehedirobi/khelaro-client",
     server: "https://github.com/mehedirobi/khelaro-server",
     tech: TECH,
     points: [
-      "Built a full-stack sports venue booking platform featuring turf discovery, date-based reservations, and time-slot management.",
-      "Implemented role-based dashboards for customers and turf owners with RESTful API and MongoDB integration.",
+      "Developed a full-stack sports venue booking platform with turf discovery, reservations, and time-slot management.",
+      "Built customer and owner dashboards with role-based access, REST APIs, and MongoDB integration.",
     ],
   },
   {
-    name: "UrbanFix",
+    name: "UrbanFix – Civic Issue Reporting Platform",
     live: "https://urbanfix-project-01.netlify.app/",
     client: "https://github.com/mehedirobi/urban-fix",
     server: "https://github.com/mehedirobi/urban-fix-server",
     tech: TECH,
     points: [
-      "Developed a civic issue reporting platform for citizens to submit, track, and manage infrastructure issues.",
-      "Implemented Firebase Authentication, protected routes, and MongoDB-backed REST APIs for issue management.",
+      "Created a platform for citizens to report, track, and manage infrastructure-related issues.",
+      "Implemented Firebase Authentication, protected routes, and MongoDB-backed REST APIs.",
     ],
   },
 ];
@@ -73,7 +76,7 @@ const education = {
   degree: "Diploma in Computer Science & Technology (CST)",
   institution:
     "Ahsanullah Institute of Technical & Vocational Education & Training (AITVET), Dhaka, Bangladesh",
-  date: "2026",
+  date: "2027 (Expected)",
 };
 
 // ---------- Languages ----------
@@ -84,8 +87,10 @@ const languages = [
 
 // ---------- Reusable Components ----------
 const Section = ({ title, children }) => (
-  <section className="resume-section">
-    <h2 className="section-title">{title}</h2>
+  <section className="min-w-0">
+    <h2 className="mb-1.5 border-b border-slate-300 pb-1 text-[11pt] font-bold uppercase tracking-[0.7px] text-slate-950">
+      {title}
+    </h2>
     {children}
   </section>
 );
@@ -95,33 +100,35 @@ const ExternalLink = ({ href, children }) => (
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className="resume-link"
+    className="font-semibold text-blue-800 underline-offset-2 hover:underline print:text-slate-900"
   >
     {children}
   </a>
 );
 
 const Divider = () => (
-  <span className="resume-divider" aria-hidden="true">
+  <span className="mx-1 text-slate-400" aria-hidden="true">
     |
   </span>
 );
 
 const Project = ({ project }) => {
   const links = [
-    ["Live Demo", project.live],
-    ["Client GitHub", project.client],
-    ...(project.server ? [["Server GitHub", project.server]] : []),
+    ["Live", project.live],
+    ["Client", project.client],
+    ...(project.server ? [["Server", project.server]] : []),
   ];
 
   return (
-    <article className="project-item">
-      <div className="project-heading">
-        <h3 className="project-name">{project.name}</h3>
+    <article className="break-inside-avoid">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+        <h3 className="text-[10.5pt] font-bold leading-tight text-slate-950">
+          {project.name}
+        </h3>
 
         <nav
           aria-label={`${project.name} project links`}
-          className="project-links"
+          className="flex flex-wrap items-center text-[8.5pt]"
         >
           {links.map(([label, url], index) => (
             <React.Fragment key={label}>
@@ -132,13 +139,18 @@ const Project = ({ project }) => {
         </nav>
       </div>
 
-      <p className="project-tech">
-        <strong>Technologies:</strong> {project.tech}
+      <p className="mt-1 text-[9.5pt] leading-[1.3] text-slate-800">
+        <strong className="font-bold text-slate-950">
+          Tech:
+        </strong>{" "}
+        {project.tech}
       </p>
 
-      <ul className="bullet-list">
+      <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[9.5pt] leading-[1.3] text-slate-800 marker:text-slate-500">
         {project.points.map((point) => (
-          <li key={point}>{point}</li>
+          <li key={point} className="pl-0.5">
+            {point}
+          </li>
         ))}
       </ul>
     </article>
@@ -147,384 +159,108 @@ const Project = ({ project }) => {
 
 // ---------- Main Resume Component ----------
 const Resume = () => (
-  <>
-    <style>{`
-      * {
-        box-sizing: border-box;
-      }
+  <main className="mx-auto my-4 box-border min-h-[297mm] w-full max-w-[210mm] bg-white px-[12mm] py-[8mm] font-sans text-[10pt] font-medium leading-[1.35] text-slate-900 print:my-0 print:min-h-[297mm] print:w-full print:max-w-none print:px-[12mm] print:py-[8mm]">
+    {/* Header */}
+    <header className="pb-3 text-center">
+      <h1 className="text-[22pt] font-bold leading-tight tracking-[-0.4px] text-slate-950">
+        {profile.name}
+      </h1>
 
-      @page {
-        size: A4 portrait;
-        margin: 10mm;
-      }
+      <p className="mt-1 text-[11.5pt] font-bold tracking-[0.5px] text-slate-700">
+        {profile.role}
+      </p>
 
-      .resume-page {
-        width: 100%;
-        max-width: 210mm;
-        min-height: 297mm;
-        margin: 24px auto;
-        padding: 10mm 13mm;
-        background: #ffffff;
-        color: #303846;
-        font-family: Inter, "Segoe UI", Arial, sans-serif;
-        font-size: 9.3pt;
-        line-height: 1.38;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[9.5pt] font-semibold text-slate-800">
+        <span>{profile.location}</span>
+        <Divider />
+        <a href={`tel:${profile.phone}`} className="hover:underline">
+          {profile.phone}
+        </a>
+        <Divider />
+        <a href={`mailto:${profile.email}`} className="hover:underline">
+          {profile.email}
+        </a>
+      </div>
 
-      /* Header */
-      .resume-header {
-        text-align: center;
-        padding-bottom: 12px;
-        border-bottom: 1.5px solid #25364a;
-      }
+      <nav
+        aria-label="Professional profiles"
+        className="mt-1.5 flex flex-wrap items-center justify-center text-[9.5pt]"
+      >
+        {profile.links.map(([label, url], index) => (
+          <React.Fragment key={url}>
+            {index > 0 && <Divider />}
+            <ExternalLink href={url}>{label}</ExternalLink>
+          </React.Fragment>
+        ))}
+      </nav>
+    </header>
 
-      .resume-name {
-        margin: 0;
-        color: #172536;
-        font-size: 26pt;
-        font-weight: 800;
-        letter-spacing: 0.25px;
-        line-height: 1.15;
-      }
+    <div className="flex flex-col gap-[10px]">
+      {/* Career Objective */}
+      <Section title="Career Objective">
+        <p className="text-justify text-[10pt] font-medium leading-[1.4] text-slate-900">
+          {objective}
+        </p>
+      </Section>
 
-      .resume-role {
-        margin: 5px 0 9px;
-        color: #344b63;
-        font-size: 12pt;
-        font-weight: 650;
-        letter-spacing: 0.2px;
-      }
-
-      .resume-contact,
-      .resume-profiles {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 4px 0;
-        font-size: 8.8pt;
-      }
-
-      .resume-profiles {
-        margin-top: 5px;
-      }
-
-      .resume-contact a {
-        color: #303846;
-        text-decoration: none;
-      }
-
-      /* Main Content */
-      .resume-content {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        margin-top: 12px;
-      }
-
-      .resume-section {
-        min-width: 0;
-      }
-
-      .section-title {
-        margin: 0 0 7px;
-        padding-bottom: 4px;
-        border-bottom: 1px solid #9ba8b6;
-        color: #172536;
-        font-size: 10.5pt;
-        font-weight: 750;
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        break-after: avoid;
-        page-break-after: avoid;
-      }
-
-      /* Career Objective */
-      .objective-text {
-        margin: 0;
-        line-height: 1.55;
-        text-align: justify;
-      }
-
-      /* Skills */
-      .skill-row {
-        margin: 0 0 4px;
-        line-height: 1.42;
-      }
-
-      .skill-row strong {
-        color: #172536;
-        font-weight: 700;
-      }
-
-      /* Projects */
-      .projects-list {
-        display: flex;
-        flex-direction: column;
-        gap: 11px;
-      }
-
-      .project-item {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      .project-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 8px;
-      }
-
-      .project-name {
-        margin: 0;
-        color: #172536;
-        font-size: 10.5pt;
-        font-weight: 750;
-      }
-
-      .project-links {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        flex-shrink: 0;
-        white-space: nowrap;
-        font-size: 8pt;
-      }
-
-      .project-tech {
-        margin: 3px 0 4px;
-        color: #566273;
-        font-size: 8.6pt;
-      }
-
-      .project-tech strong {
-        color: #34465a;
-      }
-
-      /* Bullets */
-      .bullet-list {
-        margin: 0;
-        padding-left: 17px;
-        list-style: disc;
-      }
-
-      .bullet-list li {
-        margin-bottom: 3px;
-        padding-left: 1px;
-        line-height: 1.42;
-      }
-
-      .bullet-list li::marker {
-        color: #25364a;
-      }
-
-      /* Links */
-      .resume-link {
-        color: #245b91;
-        font-weight: 600;
-        text-decoration: none;
-      }
-
-      .resume-link:hover {
-        text-decoration: underline;
-      }
-
-      .resume-divider {
-        margin: 0 7px;
-        color: #a4acb6;
-      }
-
-      /* Education */
-      .education-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 10px;
-      }
-
-      .education-degree {
-        margin: 0;
-        color: #172536;
-        font-size: 10pt;
-        font-weight: 700;
-      }
-
-      .education-date {
-        flex-shrink: 0;
-        color: #344b63;
-        font-weight: 700;
-      }
-
-      .education-institution {
-        margin: 3px 0 0;
-        color: #566273;
-        line-height: 1.45;
-      }
-
-      /* Languages */
-      .language-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 28px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .language-list li {
-        margin: 0;
-      }
-
-      .language-list strong {
-        color: #172536;
-      }
-
-      /* Tablet & Mobile */
-      @media screen and (max-width: 600px) {
-        .resume-page {
-          width: 100%;
-          min-height: auto;
-          margin: 0;
-          padding: 25px 18px;
-        }
-
-        .resume-name {
-          font-size: 22pt;
-        }
-
-        .resume-role {
-          font-size: 10pt;
-          line-height: 1.4;
-        }
-
-        .resume-contact,
-        .resume-profiles {
-          font-size: 8.3pt;
-        }
-
-        .resume-content {
-          gap: 14px;
-        }
-
-        .project-heading,
-        .education-row {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 5px;
-        }
-
-        .project-links {
-          white-space: normal;
-        }
-      }
-
-      /* PDF / Print */
-      @media print {
-        html,
-        body {
-          margin: 0 !important;
-          padding: 0 !important;
-          background: #ffffff !important;
-        }
-
-        .resume-page {
-          width: 100%;
-          max-width: none;
-          min-height: 0;
-          margin: 0;
-          padding: 0;
-          box-shadow: none;
-        }
-
-        .resume-section,
-        .project-item {
-          break-inside: avoid;
-          page-break-inside: avoid;
-        }
-
-        a {
-          text-decoration: none !important;
-        }
-      }
-    `}</style>
-
-    <main className="resume-page">
-      <header className="resume-header">
-        <h1 className="resume-name">{profile.name}</h1>
-        <p className="resume-role">{profile.role}</p>
-
-        <div className="resume-contact">
-          <span>{profile.location}</span>
-          <Divider />
-          <a href={`tel:${profile.phone}`}>{profile.phone}</a>
-          <Divider />
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        </div>
-
-        <nav
-          aria-label="Professional profiles"
-          className="resume-profiles"
-        >
-          {profile.links.map(([label, url], index) => (
-            <React.Fragment key={url}>
-              {index > 0 && <Divider />}
-              <ExternalLink href={url}>{label}</ExternalLink>
-            </React.Fragment>
-          ))}
-        </nav>
-      </header>
-
-      <div className="resume-content">
-        <Section title="Career Objective">
-          <p className="objective-text">{objective}</p>
-        </Section>
-
-        <Section title="Skills">
+      {/* Skills */}
+      <Section title="Skills">
+        <div className="space-y-1">
           {skills.map(([category, items]) => (
-            <p className="skill-row" key={category}>
-              <strong>{category}:</strong> {items}
+            <p
+              key={category}
+              className="text-[9.8pt] font-medium leading-[1.3] text-slate-900"
+            >
+              <strong className="font-bold text-slate-950">
+                {category}:
+              </strong>{" "}
+              {items}
             </p>
           ))}
-        </Section>
+        </div>
+      </Section>
 
-        <Section title="Projects">
-          <div className="projects-list">
-            {projects.map((project) => (
-              <Project key={project.name} project={project} />
-            ))}
-          </div>
-        </Section>
+      {/* Projects */}
+      <Section title="Projects">
+        <div className="flex flex-col gap-[10px]">
+          {projects.map((project) => (
+            <Project key={project.name} project={project} />
+          ))}
+        </div>
+      </Section>
 
-        <Section title="Education">
-          <div className="education-row">
-            <h3 className="education-degree">
-              {education.degree}
-            </h3>
-            <span className="education-date">
-              {education.date}
-            </span>
-          </div>
+      {/* Education */}
+      <Section title="Education">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <h3 className="text-[10.5pt] font-bold leading-tight text-slate-950">
+            {education.degree}
+          </h3>
 
-          <p className="education-institution">
-            {education.institution}
-          </p>
-        </Section>
+          <span className="shrink-0 text-[9.5pt] font-bold text-slate-800">
+            {education.date}
+          </span>
+        </div>
 
-        <Section title="Languages">
-          <ul className="language-list">
-            {languages.map(([language, level]) => (
-              <li key={language}>
-                <strong>{language}:</strong> {level}
-              </li>
-            ))}
-          </ul>
-        </Section>
-      </div>
-    </main>
-  </>
+        <p className="mt-1 text-[9.8pt] font-medium leading-[1.4] text-slate-800">
+          {education.institution}
+        </p>
+      </Section>
+
+      {/* Languages */}
+      <Section title="Languages">
+        <ul className="flex flex-wrap gap-x-10 gap-y-1 text-[10pt] font-medium text-slate-900">
+          {languages.map(([language, level]) => (
+            <li key={language}>
+              <strong className="font-bold text-slate-950">
+                {language}:
+              </strong>{" "}
+              {level}
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </div>
+  </main>
 );
 
 export default Resume;
