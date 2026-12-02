@@ -1,6 +1,6 @@
 # Mehedi Robi — Resume
 
-A clean, modern, and responsive personal resume built with React.js and Vite. The project presents professional experience, technical skills, projects, education, certifications, and contact information in a structured, recruiter-friendly format.
+A clean, modern, and responsive personal resume built with React.js and Vite. The project presents a professional summary, technical skills, projects, education, languages, and contact information in a structured, recruiter-friendly format.
 
 ## Features
 
@@ -37,14 +37,13 @@ page margins.
 
 ```text
 src/
-├── components/
-│   └── Resume.jsx
 ├── App.jsx
+├── Resume.jsx
 ├── main.jsx
 └── index.css
 
 public/
-└── ...
+└── favicon.svg
 ```
 
 ## Getting Started
@@ -52,7 +51,7 @@ public/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/mehedirobi/mehedi-robi-resume.git
+git clone https://github.com/mehedirobi/mehedirobi-resume.git
 ```
 
 ### 2. Navigate to the project directory
@@ -104,9 +103,16 @@ You can modify:
 
 ## Deployment
 
-The project is deployed using Netlify.
+Netlify is configured in `netlify.toml`:
 
-Any production-ready build can be deployed to platforms such as Netlify or Vercel.
+* Base directory: repository root
+* Build command: `npm run build`
+* Publish directory: `dist`
+
+Connect the `mehedirobi/mehedirobi-resume` repository to Netlify, use `main` as the
+production branch, and trigger a production deploy after pushing the latest workspace
+changes. Confirm the deploy uses the latest commit; a successful build alone does not
+update the public site until deployment completes.
 
 ## Author
 
