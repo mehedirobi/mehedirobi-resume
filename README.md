@@ -13,6 +13,13 @@ A clean, modern, and responsive personal resume built with React.js and Vite. Th
 * Direct links to portfolio, GitHub, LinkedIn, and project demos
 * Optimized spacing and typography for professional presentation
 
+## Exporting to PDF
+
+Use the browser's **Print** command (`Ctrl+P` or `Cmd+P`) and choose **Save as PDF**.
+The resume uses native text and anchor elements so the saved PDF retains selectable
+text and clickable links. The print stylesheet sets an A4 page with no browser-added
+page margins.
+
 ## Tech Stack
 
 * React.js

@@ -104,9 +104,11 @@ const languages = [
 // print-specific CSS
 const css = `
   .resume-page {
-    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-family: inherit;
     font-synthesis: none;
+    font-style: normal;
   }
+
   @page { size: A4; margin: 0; }
   @media print {
     html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
