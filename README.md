@@ -57,7 +57,7 @@ git clone https://github.com/mehedirobi/mehedirobi-resume.git
 ### 2. Navigate to the project directory
 
 ```bash
-cd mehedi-robi-resume
+cd mehedirobi-resume
 ```
 
 ### 3. Install dependencies

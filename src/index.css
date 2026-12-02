@@ -3,6 +3,63 @@
 @tailwind utilities;
 
 body {
+  margin: 0;
   font-family: "Inter", Arial, sans-serif;
+  font-style: normal;
+  font-weight: 400;
   font-synthesis: none;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+.resume-page {
+  box-sizing: border-box;
+  font-family: inherit;
+  font-synthesis: none;
+}
+
+.resume-link {
+  color: #0f172a;
+  text-decoration: underline;
+  text-decoration-color: #94a3b8;
+  text-underline-offset: 2px;
+}
+
+.resume-link:visited {
+  color: #0f172a;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    width: 210mm;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .resume-shell {
+    min-height: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .resume-page {
+    width: 210mm;
+    max-width: none;
+    margin: 0;
+    padding: 10mm 14mm;
+    border: 0;
+    background: #ffffff;
+  }
+
+  .resume-link {
+    color: #0f172a;
+    text-decoration-color: #64748b;
+  }
 }

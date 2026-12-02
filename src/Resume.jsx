@@ -1,6 +1,5 @@
-import React, { useEffect } from "react";
+import { Fragment } from "react";
 
-// DATA
 const profile = {
   name: "Mehedi Hasan Robi",
   role: "Aspiring Software Engineer",
@@ -14,15 +13,9 @@ const profile = {
   ],
 };
 
-const PAGE_TITLE = `${profile.name} – Aspiring Software Engineer Resume`;
-const PAGE_DESCRIPTION =
-  "Resume of Mehedi Hasan Robi, an aspiring Software Engineer experienced in building responsive web applications and REST APIs with JavaScript, React.js, Node.js, Express.js, and MongoDB.";
-
-  // Career Objective
 const summary =
   "Aspiring Software Engineer with a background in building responsive web applications and REST APIs, with working knowledge of both frontend and backend development. Committed to problem-solving, clean and maintainable code, and continuous learning. Looking to contribute to real-world software projects within a collaborative engineering team.";
 
-  // Skills
 const skills = [
   [
     "Frontend",
@@ -39,7 +32,6 @@ const skills = [
 
 const FULL_STACK = "React.js, Node.js, Express.js, MongoDB, Firebase";
 
-// Projects
 const projects = [
   {
     name: "GadgetGoods",
@@ -87,7 +79,6 @@ const projects = [
   },
 ];
 
-// Education
 const education = {
   degree: "Diploma in Computer Science & Technology (CST)",
   institution:
@@ -95,59 +86,11 @@ const education = {
   date: "Expected 2027",
 };
 
-// Languages
 const languages = [
   ["Bengali", "Native"],
   ["English", "Intermediate"],
 ];
 
-// print-specific CSS
-const css = `
-  .resume-page {
-    font-family: inherit;
-    font-synthesis: none;
-    font-style: normal;
-  }
-
-  @page { size: A4; margin: 0; }
-  @media print {
-    html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
-    .resume-page {
-      width: 210mm !important;
-      max-width: none !important;
-      margin: 0 !important;
-      border: 0 !important;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-  }
-`;
-
-// hook to set page title and meta description
-const usePageMeta = (title, description) => {
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = title;
-
-    let meta = document.querySelector('meta[name="description"]');
-    const created = !meta;
-    const prevContent = meta?.getAttribute("content") ?? null;
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.setAttribute("name", "description");
-      document.head.appendChild(meta);
-    }
-    meta.setAttribute("content", description);
-
-    return () => {
-      document.title = prevTitle;
-      if (created) meta.remove();
-      else if (prevContent !== null) meta.setAttribute("content", prevContent);
-    };
-  }, [title, description]);
-};
-
-// components
 const Separator = () => (
   <span className="mx-2 text-slate-500" aria-hidden="true">
     |
@@ -159,7 +102,7 @@ const ExternalLink = ({ href, children }) => (
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className="text-slate-900 underline decoration-slate-400 underline-offset-2 hover:decoration-slate-900"
+    className="resume-link"
   >
     {children}
   </a>
@@ -171,10 +114,10 @@ const LinkList = ({ items, label, className = "" }) => (
     className={`flex flex-wrap items-center ${className}`}
   >
     {items.map(([text, url], index) => (
-      <React.Fragment key={url}>
+      <Fragment key={url}>
         {index > 0 && <Separator />}
         <ExternalLink href={url}>{text}</ExternalLink>
-      </React.Fragment>
+      </Fragment>
     ))}
   </nav>
 );
@@ -218,97 +161,89 @@ const Project = ({ project }) => (
   </article>
 );
 
-// resume page component
-const Resume = () => {
-  usePageMeta(PAGE_TITLE, PAGE_DESCRIPTION);
+const Resume = () => (
+  <div className="resume-shell min-h-screen bg-slate-100 py-4 sm:py-8">
+    <main className="resume-page mx-auto box-border w-full max-w-[210mm] border border-slate-200 bg-white px-5 py-6 text-slate-900 sm:px-[14mm] sm:py-[10mm]">
+      <header className="border-b-2 border-slate-800 pb-3 text-center">
+        <h1 className="text-[26pt] font-bold leading-tight tracking-tight text-slate-950">
+          {profile.name}
+        </h1>
+        <p className="mt-1 text-[12pt] font-bold text-slate-700">
+          {profile.role}
+        </p>
 
-  return (
-    <div className="min-h-screen bg-slate-100 py-4 sm:py-8 print:min-h-0 print:bg-white print:p-0">
-      <style>{css}</style>
+        <address className="mt-2.5 flex flex-wrap items-center justify-center gap-y-1 text-[10pt] not-italic text-slate-800">
+          <span>{profile.location}</span>
+          <Separator />
+          <span>{profile.phone}</span>
+          <Separator />
+          <span>{profile.email}</span>
+        </address>
 
-      <main className="resume-page mx-auto box-border w-full max-w-[210mm] border border-slate-200 bg-white px-5 py-6 text-slate-900 sm:px-[14mm] sm:py-[10mm]">
-        <header className="border-b-2 border-slate-800 pb-3 text-center">
-          <h1 className="text-[26pt] font-bold leading-tight tracking-tight text-slate-950">
-            {profile.name}
-          </h1>
-          <p className="mt-1 text-[12pt] font-bold text-slate-700">
-            {profile.role}
+        <LinkList
+          items={profile.links}
+          label="Professional profiles"
+          className="mt-1 justify-center text-[10pt]"
+        />
+      </header>
+
+      <div className="mt-3.5 flex flex-col gap-3.5">
+        <Section title="Career Objective">
+          <p className="text-[10.5pt] leading-[1.4] text-slate-800">
+            {summary}
           </p>
+        </Section>
 
-          {/* Plain-text contact details: no tel:/mailto: links */}
-          <address className="mt-2.5 flex flex-wrap items-center justify-center gap-y-1 text-[10pt] not-italic text-slate-800">
-            <span>{profile.location}</span>
-            <Separator />
-            <span>{profile.phone}</span>
-            <Separator />
-            <span>{profile.email}</span>
-          </address>
+        <Section title="Skills">
+          <div className="space-y-0.5">
+            {skills.map(([category, items]) => (
+              <p
+                key={category}
+                className="text-[10pt] leading-snug text-slate-800"
+              >
+                <strong className="font-bold text-slate-950">
+                  {category}:
+                </strong>{" "}
+                {items}
+              </p>
+            ))}
+          </div>
+        </Section>
 
-          <LinkList
-            items={profile.links}
-            label="Professional profiles"
-            className="mt-1 justify-center text-[10pt]"
-          />
-        </header>
+        <Section title="Projects">
+          <div className="flex flex-col gap-2.5">
+            {projects.map((project) => (
+              <Project key={project.name} project={project} />
+            ))}
+          </div>
+        </Section>
 
-        <div className="mt-3.5 flex flex-col gap-3.5">
-          <Section title="Career Objective">
-            <p className="text-[10.5pt] leading-[1.4] text-slate-800">
-              {summary}
-            </p>
-          </Section>
+        <Section title="Education">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <h3 className="text-[11pt] font-bold leading-tight text-slate-950">
+              {education.degree}
+            </h3>
+            <span className="shrink-0 text-[10pt] text-slate-800">
+              {education.date}
+            </span>
+          </div>
+          <p className="mt-0.5 text-[10pt] leading-snug text-slate-800">
+            {education.institution}
+          </p>
+        </Section>
 
-          <Section title="Skills">
-            <div className="space-y-0.5">
-              {skills.map(([category, items]) => (
-                <p
-                  key={category}
-                  className="text-[10pt] leading-snug text-slate-800"
-                >
-                  <strong className="font-bold text-slate-950">
-                    {category}:
-                  </strong>{" "}
-                  {items}
-                </p>
-              ))}
-            </div>
-          </Section>
-
-          <Section title="Projects">
-            <div className="flex flex-col gap-2.5">
-              {projects.map((project) => (
-                <Project key={project.name} project={project} />
-              ))}
-            </div>
-          </Section>
-
-          <Section title="Education">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-              <h3 className="text-[11pt] font-bold leading-tight text-slate-950">
-                {education.degree}
-              </h3>
-              <span className="shrink-0 text-[10pt] text-slate-800">
-                {education.date}
-              </span>
-            </div>
-            <p className="mt-0.5 text-[10pt] leading-snug text-slate-800">
-              {education.institution}
-            </p>
-          </Section>
-
-          <Section title="Languages">
-            <ul className="flex flex-wrap gap-x-10 gap-y-0.5 text-[10pt] text-slate-800">
-              {languages.map(([language, level]) => (
-                <li key={language}>
-                  {language} — {level}
-                </li>
-              ))}
-            </ul>
-          </Section>
-        </div>
-      </main>
-    </div>
-  );
-};
+        <Section title="Languages">
+          <ul className="flex flex-wrap gap-x-10 gap-y-0.5 text-[10pt] text-slate-800">
+            {languages.map(([language, level]) => (
+              <li key={language}>
+                {language} — {level}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </div>
+    </main>
+  </div>
+);
 
 export default Resume;
