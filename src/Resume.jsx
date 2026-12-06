@@ -39,7 +39,8 @@ const projects = [
     tech: "React.js, JavaScript, Tailwind CSS, Firebase",
     links: [
       ["Live", "https://gadget-goods.netlify.app/"],
-      ["GitHub", "https://github.com/mehedirobi/gadget-goods"],
+      ["Client", "https://github.com/mehedirobi/gadget-goods"],
+      ["Server", "https://github.com/mehedirobi/gadget-goods-server"],
     ],
     points: [
       "Developed a responsive storefront with product discovery, category filtering, sorting, and detailed product pages.",
