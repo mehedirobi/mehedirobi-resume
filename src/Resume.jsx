@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 
 const profile = {
-  name: "Mehedi Hasan Robi",
+  name: "Mehedi Robi",
   role: "Aspiring Software Engineer",
   phone: "+8801336458100",
   email: "mehedirobidev@gmail.com",
