@@ -9,7 +9,7 @@ const profile = {
   links: [
     ["GitHub", "https://github.com/mehedirobi"],
     ["LinkedIn", "https://www.linkedin.com/in/mehedirobii/"],
-    ["Portfolio", "https://mehedirobi-portfolio.netlify.app/"],
+    ["Portfolio", "https://mehedirobi.netlify.app"],
   ],
 };
 
