@@ -34,21 +34,6 @@ const FULL_STACK = "React.js, Node.js, Express.js, MongoDB, Firebase";
 
 const projects = [
   {
-    name: "GadgetGoods",
-    subtitle: "Electronics E-commerce Platform",
-    tech: "React.js, JavaScript, Tailwind CSS, Firebase",
-    links: [
-      ["Live", "https://gadget-goods.netlify.app/"],
-      ["Client", "https://github.com/mehedirobi/gadget-goods"],
-      ["Server", "https://github.com/mehedirobi/gadget-goods-server"],
-    ],
-    points: [
-      "Developed a responsive storefront with product discovery, category filtering, sorting, and detailed product pages.",
-      "Implemented a shopping cart, wishlist, and promotional features.",
-      "Integrated Firebase Authentication with Google sign-in.",
-    ],
-  },
-  {
     name: "Khelaro",
     subtitle: "Turf Booking Platform",
     tech: FULL_STACK,
@@ -78,6 +63,21 @@ const projects = [
       "Connected the client to MongoDB-backed REST APIs.",
     ],
   },
+  {
+    name: "GadgetGoods",
+    subtitle: "Electronics E-commerce Platform",
+    tech: "React.js, JavaScript, Tailwind CSS, Firebase",
+    links: [
+      ["Live", "https://gadget-goods.netlify.app/"],
+      ["Client", "https://github.com/mehedirobi/gadget-goods"],
+      ["Server", "https://github.com/mehedirobi/gadget-goods-server"],
+    ],
+    points: [
+      "Developed a responsive storefront with product discovery, category filtering, sorting, and detailed product pages.",
+      "Implemented a shopping cart, wishlist, and promotional features.",
+      "Integrated Firebase Authentication with Google sign-in.",
+    ],
+  }
 ];
 
 const education = {
